@@ -66,7 +66,7 @@ window.__gis = () => { if (!tok) button() };
 
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").replace(/\s/g, "")), c => c.charCodeAt(0));
 async function decrypt(key) {
-  const res = await fetch("app.enc", { cache: "no-cache" }); if (!res.ok) throw Error("app");
+  const res = await fetch(new URLSearchParams(location.search).has("maket") ? "app-maket.enc" : "app.enc", { cache: "no-cache" }); if (!res.ok) throw Error("app");
   const all = bytes(await res.text()), k = await crypto.subtle.importKey("raw", bytes(key), "AES-GCM", false, ["decrypt"]);
   return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, k, all.slice(12)));
 }
